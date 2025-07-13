@@ -70,7 +70,7 @@ Notícias publicadas relacionadas a linguagens de programação.
 | id               | integer  | Chave primária                                |
 | title            | string   | Título da notícia                             |
 | content          | string   | Conteúdo completo                             |
-| category         | string   | Categoria editorial                           |
+| category         | string   | Categoria                                     |
 | source_url       | string   | Link para a fonte original                    |
 | social_media_url | string   | Link para compartilhamento                    |
 | likes            | string   | Número de curtidas                            |
