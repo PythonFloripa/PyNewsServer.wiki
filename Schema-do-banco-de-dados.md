@@ -100,7 +100,7 @@ Tags são os assuntos ou temas abordados pelas notícias.
 | id     | integer | Chave primária     |
 | name   | string  | Nome do assunto    |
 
-### 🔸 `Subscription`
+### 🔸 `Subscriptions`
 Entidade que representa o e-mail de usuários que desejam acompanhar notícias por linguagem e por assunto.
 
 | Campo  | Tipo    | Descrição                         |
@@ -110,17 +110,17 @@ Entidade que representa o e-mail de usuários que desejam acompanhar notícias p
 
 ## 🔗 Relacionamentos
 
-| Origem        | Destino      | Tipo     | Relacionamento (em inglês) | Descrição                                                   |
-|---------------|--------------|----------|-----------------------------|--------------------------------------------------------------|
-| `users`       | `news`       | 1:N      | `publishes`                 | Um usuário pode publicar várias notícias                     |
-| `users`       | `libraries`  | 1:N      | `manages`                   | Um usuário pode gerenciar várias linguagens                  |
-| `news`        | `libraries`  | N:1      | `relates_to`                | Cada notícia está vinculada a uma linguagem específica       |
-| `news`        | `tags`       | N:N      | `covers`                    | Notícias podem abordar múltiplos assuntos                    |
-| `Subscription`| `libraries`  | N:N      | `follows`                   | Um assinante pode seguir várias linguagens                   |
-| `Subscription`| `tags`       | N:N      | `tracks`                    | Um assinante pode acompanhar diversos assuntos               |
+| Origem         | Destino      | Tipo     | Relacionamento (em inglês) | Descrição                                                   |
+|----------------|--------------|----------|-----------------------------|--------------------------------------------------------------|
+| `users`        | `news`       | 1:N      | `publishes`                 | Um usuário pode publicar várias notícias                     |
+| `users`        | `libraries`  | 1:N      | `manages`                   | Um usuário pode gerenciar várias linguagens                  |
+| `news`         | `libraries`  | N:1      | `relates_to`                | Cada notícia está vinculada a uma linguagem específica       |
+| `news`         | `tags`       | N:N      | `covers`                    | Notícias podem abordar múltiplos assuntos                    |
+| `Subscriptions`| `libraries`  | N:N      | `follows`                   | Um assinante pode seguir várias linguagens                   |
+| `Subscriptions`| `tags`       | N:N      | `tracks`                    | Um assinante pode acompanhar diversos assuntos               |
 
 ## 📎 Considerações
 
-- **Relacionamentos N:N** como `news` ↔ `tags` ou `Subscription` ↔ `tags` devem ser implementados com tabelas de junção no banco real, embora não apareçam no diagrama acima para simplificação visual.
+- **Relacionamentos N:N** como `news` ↔ `tags` ou `Subscriptions` ↔ `tags` devem ser implementados com tabelas de junção no banco real, embora não apareçam no diagrama acima para simplificação visual.
 - Os nomes dos relacionamentos estão em inglês para manter consistência com o código-fonte e boas práticas de documentação técnica.
 - Este modelo pode evoluir com base em mudanças na lógica de negócio ou estrutura de dados.
