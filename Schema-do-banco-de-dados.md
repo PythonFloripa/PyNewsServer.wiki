@@ -38,7 +38,7 @@ Esta página documenta a estrutura do banco de dados da aplicação, incluindo e
         integer id PK
         string  name 
     }
-    Subscription {
+    Subscriptions {
         integer id PK
         string  email 
     }
@@ -46,8 +46,8 @@ Esta página documenta a estrutura do banco de dados da aplicação, incluindo e
     users ||--o{ libraries : manages
     news }o--|| libraries : relates_to
     news }o--o{ tags : covers
-    Subscription }o--o{ libraries : follows
-    Subscription }o--o{ tags : tracks
+    Subscriptions }o--o{ libraries : follows
+    Subscriptions }o--o{ tags : tracks
 ```
 
 ## 🗂️ Entidades e Atributos
