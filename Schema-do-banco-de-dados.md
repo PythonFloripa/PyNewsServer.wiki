@@ -19,7 +19,7 @@ Esta página documenta a estrutura do banco de dados da aplicação, incluindo e
         string  category
         string  source_url
         string  social_media_url
-        string  likes
+        integer likes
         datetime created_at 
         datetime updated_at
         integer user_id FK
@@ -73,7 +73,7 @@ Notícias publicadas relacionadas a linguagens de programação.
 | category         | string   | Categoria                                     |
 | source_url       | string   | Link para a fonte original                    |
 | social_media_url | string   | Link para compartilhamento                    |
-| likes            | string   | Número de curtidas                            |
+| likes            | integer  | Número de curtidas                            |
 | created_at       | datetime | Data de criação                               |
 | updated_at       | datetime | Data de última atualização                    |
 | user_id          | integer  | FK para `users` (autor)                       |
