@@ -6,7 +6,7 @@ Esta página documenta a estrutura do banco de dados da aplicação, incluindo e
 
 ```mermaid
 erDiagram
-    users {
+    communities {
         integer id PK
         string  username 
         string  email 
@@ -22,7 +22,7 @@ erDiagram
         string  tags
         string  social_media_url
         integer  likes
-        integer user_id FK
+        integer community_id FK
         integer library_id FK
         datetime created_at 
         datetime updated_at
@@ -33,24 +33,24 @@ erDiagram
         string  user_email
         string  releases_url   
         string  logo
-        integer user_id FK
+        integer community_id FK
     }
     Subscriptions {
         integer id PK
         string  email 
         string  tags
-        integer user_id FK
+        integer community_id FK
     }
-    users ||--o{ news : publishers_news
-    users ||--o{ libraries : publishers_libraries
-    users ||--o{ Subscriptions : publishers_subscriptions
+    communities ||--o{ news : publishers_news
+    communities ||--o{ libraries : publishers_libraries
+    communities ||--o{ Subscriptions : publishers_subscriptions
     news }o--|| libraries : relates_to
     Subscriptions ||--o{ libraries : follows
 ```
 
 ## 🗂️ Entidades e Atributos
 
-### 🔸 `users`
+### 🔸 `communities`
 Representa as comunidades do sistema, responsáveis por publicar notícias, gerenciar bibliotecas e administrar assinaturas.
 
 | Campo    | Tipo    | Descrição                      |
@@ -76,7 +76,7 @@ Notícias publicadas, geralmente associadas a uma linguagem de programação.
 | tags             | string   | Palavras-chave associadas                         |
 | social_media_url | string   | Link para compartilhamento nas redes              |
 | likes            | integer  | Número de curtidas                                |
-| user_id          | integer  | FK para `users` da Um comunidade                  |
+| community_id          | integer  | FK para `communities`                   |
 | library_id       | integer  | FK para `libraries` (linguagem relacionada)       |
 | created_at       | datetime | Data de criação                                   |
 | updated_at       | datetime | Data da última atualização                        |
@@ -93,7 +93,7 @@ Representa uma linguagem ou biblioteca monitorada no sistema.
 | user_email    | string  | E-mail do autor                        |
 | releases_url  | string  | URL da página de releases oficiais     |
 | logo          | string  | Caminho ou URL do logo                 |
-| user_id       | integer | FK para `users` da Um comunidade               |
+| community_id       | integer | FK para `communities`                |
 
 ---
 
@@ -105,7 +105,7 @@ Armazena assinaturas de usuários interessados em receber atualizações por lin
 | id      | integer | Chave primária                                 |
 | email   | string  | E-mail do assinante                            |
 | tags    | string  | Tags de interesse (ex: "Python,IA")            |
-| user_id | integer | FK para `users` da Um comunidade               |
+| community_id | integer | FK para `communities`                |
 
 ---
 
@@ -113,9 +113,9 @@ Armazena assinaturas de usuários interessados em receber atualizações por lin
 
 | Origem         | Destino        | Tipo   | Relacionamento (en)       | Descrição                                                          |
 |----------------|----------------|--------|----------------------------|-------------------------------------------------------------------|
-| `users`        | `news`         | 1:N    | `publishers_news`             | Um comunidade pode publicar várias notícias                    |
-| `users`        | `libraries`    | 1:N    | `publishers_libraries`        | Um comunidade pode publicar várias bibliotecas                 |
-| `users`        | `Subscriptions`| 1:N    | `publishers_subscriptions`    | Um comunidade pode publicar várias assinaturas                 |
+| `communities`        | `news`         | 1:N    | `publishers_news`             | Uma comunidade pode publicar várias notícias                    |
+| `communities`        | `libraries`    | 1:N    | `publishers_libraries`        | Uma comunidade pode publicar várias bibliotecas                 |
+| `communities`        | `Subscriptions`| 1:N    | `publishers_subscriptions`    | Uma comunidade pode publicar várias assinaturas                 |
 | `news`         | `libraries`    | N:1    | `relates_to`               | Cada notícia está relacionada a uma linguagem/biblioteca          |
 | `Subscriptions`| `libraries`    | N:N    | `follows`                  | Um assinante pode seguir várias linguagens, e vice-versa          |
 
@@ -125,5 +125,5 @@ Armazena assinaturas de usuários interessados em receber atualizações por lin
 
 - **Relacionamentos N:N**, como `Subscriptions` ↔ `libraries`, devem ser implementados com **tabelas pivot** no banco real, mesmo que não apareçam explicitamente no diagrama.
 - Os nomes dos relacionamentos estão em **inglês**, para manter consistência com o código-fonte.
-- O campo `user_email` representa a pessoa que colaborou para publicar `news` e/ou `libraries`.
+- O campo `user_email` representa a pessoa que colaborou para publicar `news` e/ou `libraries` de uma comunidade.
 - Essa estrutura pode evoluir conforme a aplicação cresça ou novas funcionalidades sejam adicionadas.
