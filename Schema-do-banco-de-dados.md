@@ -5,7 +5,7 @@ Esta página documenta a estrutura do banco de dados da aplicação, incluindo e
 ## 📊 Diagrama ER – Visão Geral
 
 ```mermaid
-  erDiagram
+erDiagram
     users {
         integer id PK
         string  username 
@@ -17,110 +17,113 @@ Esta página documenta a estrutura do banco de dados da aplicação, incluindo e
         string  title 
         string  content
         string  category
+        string  user_email
         string  source_url
+        string  tags
         string  social_media_url
-        integer likes
-        datetime created_at 
-        datetime updated_at
+        integer  likes
         integer user_id FK
         integer library_id FK
+        datetime created_at 
+        datetime updated_at
     }
     libraries {
         integer id PK
         string  library_name 
+        string  user_email
         string  releases_url   
         string  logo
-        string  fixed_release_url
-        string  releases_urls_list
         integer user_id FK
-    }
-    tags {
-        integer id PK
-        string  name 
     }
     Subscriptions {
         integer id PK
         string  email 
+        string  tags
+        integer user_id FK
     }
-    users ||--o{ news : publishes
-    users ||--o{ libraries : manages
+    users ||--o{ news : publishers_news
+    users ||--o{ libraries : publishers_libraries
+    users ||--o{ Subscriptions : publishers_subscriptions
     news }o--|| libraries : relates_to
-    news }o--o{ tags : covers
-    Subscriptions }o--o{ libraries : follows
-    Subscriptions }o--o{ tags : tracks
+    Subscriptions ||--o{ libraries : follows
 ```
 
 ## 🗂️ Entidades e Atributos
 
 ### 🔸 `users`
-Representa os usuários do sistema, responsáveis por publicar notícias e gerenciar bibliotecas (linguagens).
+Representa as comunidades do sistema, responsáveis por publicar notícias, gerenciar bibliotecas e administrar assinaturas.
 
-| Campo      | Tipo    | Descrição                     |
-|------------|---------|-------------------------------|
-| id         | integer | Chave primária                |
-| username   | string  | Nome de usuário               |
-| email      | string  | E-mail                        |
-| password   | string  | Senha (hash)                  |
+| Campo    | Tipo    | Descrição                      |
+|----------|---------|--------------------------------|
+| id       | integer | Chave primária                 |
+| username | string  | Nome da comunidade             |
+| email    | string  | E-mail da comunidade           |
+| password | string  | Senha criptografada (hash)     |
+
+---
 
 ### 🔸 `news`
-Notícias publicadas relacionadas a linguagens de programação.
+Notícias publicadas, geralmente associadas a uma linguagem de programação.
 
-| Campo             | Tipo     | Descrição                                     |
-|------------------|----------|-----------------------------------------------|
-| id               | integer  | Chave primária                                |
-| title            | string   | Título da notícia                             |
-| content          | string   | Conteúdo completo                             |
-| category         | string   | Categoria                                     |
-| source_url       | string   | Link para a fonte original                    |
-| social_media_url | string   | Link para compartilhamento                    |
-| likes            | integer  | Número de curtidas                            |
-| created_at       | datetime | Data de criação                               |
-| updated_at       | datetime | Data de última atualização                    |
-| user_id          | integer  | FK para `users` (autor)                       |
-| library_id       | integer  | FK para `libraries` (linguagem relacionada)   |
+| Campo             | Tipo     | Descrição                                         |
+|------------------|----------|---------------------------------------------------|
+| id               | integer  | Chave primária                                    |
+| title            | string   | Título da notícia                                 |
+| content          | string   | Conteúdo completo                                 |
+| category         | string   | Categoria (ex: release, evento, artigo)           |
+| user_email       | string   | E-mail do autor                                   |
+| source_url       | string   | Link para a fonte original                        |
+| tags             | string   | Palavras-chave associadas                         |
+| social_media_url | string   | Link para compartilhamento nas redes              |
+| likes            | integer  | Número de curtidas                                |
+| user_id          | integer  | FK para `users` da Um comunidade                  |
+| library_id       | integer  | FK para `libraries` (linguagem relacionada)       |
+| created_at       | datetime | Data de criação                                   |
+| updated_at       | datetime | Data da última atualização                        |
+
+---
 
 ### 🔸 `libraries`
-Cada biblioteca representa uma linguagem de programação monitorada.
+Representa uma linguagem ou biblioteca monitorada no sistema.
 
-| Campo               | Tipo    | Descrição                                 |
-|---------------------|---------|-------------------------------------------|
-| id                  | integer | Chave primária                            |
-| library_name        | string  | Nome da linguagem                         |
-| releases_url        | string  | URL da release oficial                    |
-| logo                | string  | Caminho para o logo                       |
-| fixed_release_url   | string  | URL para release fixa                     |
-| releases_urls_list  | string  | Lista de URLs de releases adicionais      |
-| user_id             | integer | FK para `users` (quem gerencia)          |
+| Campo         | Tipo    | Descrição                              |
+|---------------|---------|----------------------------------------|
+| id            | integer | Chave primária                         |
+| library_name  | string  | Nome da linguagem ou biblioteca        |
+| user_email    | string  | E-mail do autor                        |
+| releases_url  | string  | URL da página de releases oficiais     |
+| logo          | string  | Caminho ou URL do logo                 |
+| user_id       | integer | FK para `users` da Um comunidade               |
 
-### 🔸 `tags`
-Tags são os assuntos ou temas abordados pelas notícias.
-
-| Campo  | Tipo    | Descrição          |
-|--------|---------|--------------------|
-| id     | integer | Chave primária     |
-| name   | string  | Nome do assunto    |
+---
 
 ### 🔸 `Subscriptions`
-Entidade que representa o e-mail de usuários que desejam acompanhar notícias por linguagem e por assunto.
+Armazena assinaturas de usuários interessados em receber atualizações por linguagem ou tema.
 
-| Campo  | Tipo    | Descrição                         |
-|--------|---------|-----------------------------------|
-| id     | integer | Chave primária                    |
-| email  | string  | E-mail cadastrado na assinatura   |
+| Campo   | Tipo    | Descrição                                      |
+|---------|---------|------------------------------------------------|
+| id      | integer | Chave primária                                 |
+| email   | string  | E-mail do assinante                            |
+| tags    | string  | Tags de interesse (ex: "Python,IA")            |
+| user_id | integer | FK para `users` da Um comunidade               |
+
+---
 
 ## 🔗 Relacionamentos
 
-| Origem         | Destino      | Tipo     | Relacionamento (em inglês) | Descrição                                                   |
-|----------------|--------------|----------|-----------------------------|--------------------------------------------------------------|
-| `users`        | `news`       | 1:N      | `publishes`                 | Um usuário pode publicar várias notícias                     |
-| `users`        | `libraries`  | 1:N      | `manages`                   | Um usuário pode gerenciar várias linguagens                  |
-| `news`         | `libraries`  | N:1      | `relates_to`                | Cada notícia está vinculada a uma linguagem específica       |
-| `news`         | `tags`       | N:N      | `covers`                    | Notícias podem abordar múltiplos assuntos                    |
-| `Subscriptions`| `libraries`  | N:N      | `follows`                   | Um assinante pode seguir várias linguagens                   |
-| `Subscriptions`| `tags`       | N:N      | `tracks`                    | Um assinante pode acompanhar diversos assuntos               |
+| Origem         | Destino        | Tipo   | Relacionamento (en)       | Descrição                                                          |
+|----------------|----------------|--------|----------------------------|-------------------------------------------------------------------|
+| `users`        | `news`         | 1:N    | `publishers_news`             | Um comunidade pode publicar várias notícias                    |
+| `users`        | `libraries`    | 1:N    | `publishers_libraries`        | Um comunidade pode publicar várias bibliotecas                 |
+| `users`        | `Subscriptions`| 1:N    | `publishers_subscriptions`    | Um comunidade pode publicar várias assinaturas                 |
+| `news`         | `libraries`    | N:1    | `relates_to`               | Cada notícia está relacionada a uma linguagem/biblioteca          |
+| `Subscriptions`| `libraries`    | N:N    | `follows`                  | Um assinante pode seguir várias linguagens, e vice-versa          |
+
+---
 
 ## 📎 Considerações
 
-- **Relacionamentos N:N** como `news` ↔ `tags` ou `Subscriptions` ↔ `tags` devem ser implementados com tabelas de junção no banco real, embora não apareçam no diagrama acima para simplificação visual.
-- Os nomes dos relacionamentos estão em inglês para manter consistência com o código-fonte e boas práticas de documentação técnica.
-- Este modelo pode evoluir com base em mudanças na lógica de negócio ou estrutura de dados.
+- **Relacionamentos N:N**, como `Subscriptions` ↔ `libraries`, devem ser implementados com **tabelas pivot** no banco real, mesmo que não apareçam explicitamente no diagrama.
+- Os nomes dos relacionamentos estão em **inglês**, para manter consistência com o código-fonte.
+- O campo `user_email` representa a pessoa que colaborou para publicar `news` e/ou `libraries`.
+- Essa estrutura pode evoluir conforme a aplicação cresça ou novas funcionalidades sejam adicionadas.
