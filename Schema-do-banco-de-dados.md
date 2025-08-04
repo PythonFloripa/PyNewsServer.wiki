@@ -23,7 +23,6 @@ erDiagram
         string  social_media_url
         integer  likes
         integer community_id FK
-        integer library_id FK
         datetime created_at 
         datetime updated_at
     }
@@ -77,7 +76,6 @@ Notícias publicadas, geralmente associadas a uma linguagem de programação.
 | social_media_url | string   | Link para compartilhamento nas redes              |
 | likes            | integer  | Número de curtidas                                |
 | community_id          | integer  | FK para `communities`                   |
-| library_id       | integer  | FK para `libraries` (linguagem relacionada)       |
 | created_at       | datetime | Data de criação                                   |
 | updated_at       | datetime | Data da última atualização                        |
 
