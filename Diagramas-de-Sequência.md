@@ -1,5 +1,5 @@
 # GET NEWS
-## Logged User
+* Only for Logged User
 
 ```mermaid
 sequenceDiagram
@@ -10,7 +10,7 @@ sequenceDiagram
 ```
 
 # POST Like
-## Logged User
+* Only for Logged User
 ```mermaid
 sequenceDiagram
     User->>PyNewsServer : POST Like
