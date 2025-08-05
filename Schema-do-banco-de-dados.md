@@ -43,7 +43,6 @@ erDiagram
     communities ||--o{ news : publishers_news
     communities ||--o{ libraries : publishers_libraries
     communities ||--o{ Subscriptions : publishers_subscriptions
-    news }o--|| libraries : relates_to
     Subscriptions ||--o{ libraries : follows
 ```
 
