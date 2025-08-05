@@ -1,6 +1,6 @@
 # GET NEWS
 * Only for Logged User
-* 'Return List News' can be a empty list []
+* 'Return List News' can be an empty list []
 ```mermaid
 sequenceDiagram
     User->>PyNewsServer : GET News
