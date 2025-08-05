@@ -1,4 +1,4 @@
-#GET NEWS
+# GET NEWS
 ## Logged User
 
 ```mermaid
@@ -9,7 +9,7 @@ sequenceDiagram
     PyNewsServer->>User: Return List News
 ```
 
-#POST Like
+# POST Like
 ## Logged User
 ```mermaid
 sequenceDiagram
