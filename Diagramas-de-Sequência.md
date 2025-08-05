@@ -8,6 +8,7 @@ sequenceDiagram
     DataBase-->>PyNewsServer: Return List News
     PyNewsServer->>User: Return List News
 ```
+* Return List News can be a empty list []
 
 # POST Like
 * Only for Logged User
