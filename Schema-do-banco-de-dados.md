@@ -122,5 +122,5 @@ Armazena assinaturas de usuários interessados em receber atualizações por lin
 
 - **Relacionamentos N:N**, como `Subscriptions` ↔ `libraries`, devem ser implementados com **tabelas pivot** no banco real, mesmo que não apareçam explicitamente no diagrama.
 - Os nomes dos relacionamentos estão em **inglês**, para manter consistência com o código-fonte.
-- O campo `user_email` representa a pessoa que colaborou para publicar `news` e/ou `libraries` de uma comunidade.
+- O campo `email` representa a pessoa que colaborou para publicar `news` e/ou `libraries` de uma comunidade.
 - Essa estrutura pode evoluir conforme a aplicação cresça ou novas funcionalidades sejam adicionadas.
