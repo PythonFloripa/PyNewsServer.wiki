@@ -1,6 +1,6 @@
 # GET NEWS
 * Only for Logged User
-
+* 'Return List News' can be a empty list []
 ```mermaid
 sequenceDiagram
     User->>PyNewsServer : GET News
@@ -8,8 +8,8 @@ sequenceDiagram
     DataBase-->>PyNewsServer: Return List News
     PyNewsServer->>User: Return List News
 ```
-* Return List News can be a empty list []
 
+***
 # POST Like
 * Only for Logged User
 ```mermaid
