@@ -113,7 +113,6 @@ Armazena assinaturas de usuários interessados em receber atualizações por lin
 | `communities`        | `news`         | 1:N    | `publishers_news`             | Uma comunidade pode publicar várias notícias                    |
 | `communities`        | `libraries`    | 1:N    | `publishers_libraries`        | Uma comunidade pode publicar várias bibliotecas                 |
 | `communities`        | `Subscriptions`| 1:N    | `publishers_subscriptions`    | Uma comunidade pode publicar várias assinaturas                 |
-| `news`         | `libraries`    | N:1    | `relates_to`               | Cada notícia está relacionada a uma linguagem/biblioteca          |
 | `Subscriptions`| `libraries`    | N:N    | `follows`                  | Um assinante pode seguir várias linguagens, e vice-versa          |
 
 ---
