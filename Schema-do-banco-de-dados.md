@@ -17,7 +17,7 @@ erDiagram
         string  title 
         string  content
         string  category
-        string  user_email
+        string  email
         string  source_url
         string  tags
         string  social_media_url
@@ -29,7 +29,7 @@ erDiagram
     libraries {
         integer id PK
         string  library_name 
-        string  user_email
+        string  email
         string  releases_url   
         string  logo
         integer community_id FK
@@ -69,7 +69,7 @@ Notícias publicadas, geralmente associadas a uma linguagem de programação.
 | title            | string   | Título da notícia                                 |
 | content          | string   | Conteúdo completo                                 |
 | category         | string   | Categoria (ex: release, evento, artigo)           |
-| user_email       | string   | E-mail do autor                                   |
+| email            | string   | E-mail do autor                                   |
 | source_url       | string   | Link para a fonte original                        |
 | tags             | string   | Palavras-chave associadas                         |
 | social_media_url | string   | Link para compartilhamento nas redes              |
@@ -87,7 +87,7 @@ Representa uma linguagem ou biblioteca monitorada no sistema.
 |---------------|---------|----------------------------------------|
 | id            | integer | Chave primária                         |
 | library_name  | string  | Nome da linguagem ou biblioteca        |
-| user_email    | string  | E-mail do autor                        |
+| email         | string  | E-mail do autor                        |
 | releases_url  | string  | URL da página de releases oficiais     |
 | logo          | string  | Caminho ou URL do logo                 |
 | community_id       | integer | FK para `communities`                |
@@ -102,7 +102,7 @@ Armazena assinaturas de usuários interessados em receber atualizações por lin
 | id      | integer | Chave primária                                 |
 | email   | string  | E-mail do assinante                            |
 | tags    | string  | Tags de interesse (ex: "Python,IA")            |
-| community_id | integer | FK para `communities`                |
+| community_id | integer | FK para `communities`                     |
 
 ---
 
