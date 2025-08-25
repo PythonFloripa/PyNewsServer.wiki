@@ -92,6 +92,8 @@ Representa uma linguagem ou biblioteca monitorada no sistema.
 | logo          | string  | Caminho ou URL do logo                 |
 | community_id       | integer | FK para `communities`                |
 
+
+
 ---
 
 ### 🔸 `Subscriptions`
@@ -103,6 +105,7 @@ Armazena assinaturas de usuários interessados em receber atualizações por lin
 | email   | string  | E-mail do assinante                            |
 | tags    | string  | Tags de interesse (ex: "Python,IA")            |
 | community_id | integer | FK para `communities`                     |
+| library_id       | integer | FK para `libraries`                |
 
 ---
 
