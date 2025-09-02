@@ -19,7 +19,7 @@ erDiagram
         string  category
         string  email
         string  source_url
-        string  tags
+        list[str]  tags
         string  social_media_url
         integer  likes
         integer community_id FK
@@ -71,7 +71,7 @@ Notícias publicadas, geralmente associadas a uma linguagem de programação.
 | category         | string   | Categoria (ex: release, evento, artigo)           |
 | email            | string   | E-mail do autor                                   |
 | source_url       | string   | Link para a fonte original                        |
-| tags             | string   | Palavras-chave associadas                         |
+| tags             | list[str]   | Palavras-chave associadas                         |
 | social_media_url | string   | Link para compartilhamento nas redes              |
 | likes            | integer  | Número de curtidas                                |
 | community_id          | integer  | FK para `communities`                   |
