@@ -47,7 +47,7 @@ erDiagram
     communities ||--o{ news : publishers_news
     communities ||--o{ libraries : publishers_libraries
     communities ||--o{ subscriptions : publishers_subscriptions
-    Subscriptions ||--o{ libraries : follows
+    subscriptions ||--o{ libraries : follows
 ```
 
 ## 🗂️ Entidades e Atributos
