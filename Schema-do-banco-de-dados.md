@@ -37,7 +37,7 @@ erDiagram
         string  fixed_release_url  
         integer community_id FK
     }
-    Subscriptions {
+    subscriptions {
         integer id PK
         string  email 
         string  tags
@@ -46,7 +46,7 @@ erDiagram
     }
     communities ||--o{ news : publishers_news
     communities ||--o{ libraries : publishers_libraries
-    communities ||--o{ Subscriptions : publishers_subscriptions
+    communities ||--o{ subscriptions : publishers_subscriptions
     Subscriptions ||--o{ libraries : follows
 ```
 
