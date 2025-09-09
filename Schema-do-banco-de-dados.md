@@ -103,7 +103,7 @@ Representa uma linguagem ou biblioteca monitorada no sistema.
 
 ---
 
-### 🔸 `Subscriptions`
+### 🔸 `subscriptions`
 Armazena assinaturas de usuários interessados em receber atualizações por linguagem ou tema.
 
 | Campo   | Tipo    | Descrição                                      |
@@ -122,14 +122,14 @@ Armazena assinaturas de usuários interessados em receber atualizações por lin
 |----------------|----------------|--------|----------------------------|-------------------------------------------------------------------|
 | `communities`        | `news`         | 1:N    | `publishers_news`             | Uma comunidade pode publicar várias notícias                    |
 | `communities`        | `libraries`    | 1:N    | `publishers_libraries`        | Uma comunidade pode publicar várias bibliotecas                 |
-| `communities`        | `Subscriptions`| 1:N    | `publishers_subscriptions`    | Uma comunidade pode publicar várias assinaturas                 |
-| `Subscriptions`| `libraries`    | N:N    | `follows`                  | Um assinante pode seguir várias linguagens, e vice-versa          |
+| `communities`        | `subscriptions`| 1:N    | `publishers_subscriptions`    | Uma comunidade pode publicar várias assinaturas                 |
+| `subscriptions`| `libraries`    | N:N    | `follows`                  | Um assinante pode seguir várias linguagens, e vice-versa          |
 
 ---
 
 ## 📎 Considerações
 
-- **Relacionamentos N:N**, como `Subscriptions` ↔ `libraries`, devem ser implementados com **tabelas pivot** no banco real, mesmo que não apareçam explicitamente no diagrama.
+- **Relacionamentos N:N**, como `subscriptions` ↔ `libraries`, devem ser implementados com **tabelas pivot** no banco real, mesmo que não apareçam explicitamente no diagrama.
 - Os nomes dos relacionamentos estão em **inglês**, para manter consistência com o código-fonte.
 - O campo `email` representa a pessoa que colaborou para publicar `news` e/ou `libraries` de uma comunidade.
 - Essa estrutura pode evoluir conforme a aplicação cresça ou novas funcionalidades sejam adicionadas.
