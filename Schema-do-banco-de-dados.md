@@ -29,9 +29,12 @@ erDiagram
     libraries {
         integer id PK
         string  library_name 
-        string  email
-        string  releases_url   
+        string  user_email 
         string  logo
+        string  version  
+        date  release_date  
+        string  releases_doc_url  
+        string  fixed_release_url  
         integer community_id FK
     }
     Subscriptions {
