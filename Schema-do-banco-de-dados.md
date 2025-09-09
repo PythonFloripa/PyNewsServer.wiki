@@ -39,6 +39,7 @@ erDiagram
         string  email 
         string  tags
         integer community_id FK
+        integer library_id FK
     }
     communities ||--o{ news : publishers_news
     communities ||--o{ libraries : publishers_libraries
@@ -87,9 +88,12 @@ Representa uma linguagem ou biblioteca monitorada no sistema.
 |---------------|---------|----------------------------------------|
 | id            | integer | Chave primária                         |
 | library_name  | string  | Nome da linguagem ou biblioteca        |
-| email         | string  | E-mail do autor                        |
-| releases_url  | string  | URL da página de releases oficiais     |
+| user_email         | string  | E-mail do autor                        |
 | logo          | string  | Caminho ou URL do logo                 |
+| version          | string  | Versão do release mais recente                 |
+| release_date  | string  | Data da ultima release     |
+| releases_doc_url  | string  | URL da página de releases oficiais     |
+| fixed_release_doc  | string  | URL da página de releases de correção     |
 | community_id       | integer | FK para `communities`                |
 
 
