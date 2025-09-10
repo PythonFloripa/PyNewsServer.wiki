@@ -24,6 +24,7 @@ sequenceDiagram
 ***
 # POST Like
 * Only for Logged User
+* 'Return Total Likes' or not found News
 ```mermaid
 sequenceDiagram
     User->>PyNewsServer : POST Like
