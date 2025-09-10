@@ -1,3 +1,15 @@
+# POST NEWS
+* Only for Logged User
+* 'Return String'
+```mermaid
+sequenceDiagram
+    User->>PyNewsServer : POST News
+    PyNewsServer-->>DataBase : Save  News
+    DataBase-->>PyNewsServer: Return Saved News
+    PyNewsServer->>User: Return mensage Success
+```
+
+
 # GET NEWS
 * Only for Logged User
 * 'Return List News' can be an empty list []
