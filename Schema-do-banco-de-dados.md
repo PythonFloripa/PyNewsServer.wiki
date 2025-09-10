@@ -17,10 +17,10 @@ erDiagram
         string  title 
         string  content
         string  category
-        string  email
+        string  user_email
         string  source_url
-        list[str]  tags
-        list[str]  users_email_list
+        string  tags
+        string  users_email_list
         string  social_media_url
         integer  likes
         integer community_id FK
@@ -30,24 +30,37 @@ erDiagram
     libraries {
         integer id PK
         string  library_name 
-        string  user_email 
+        string  news
         string  logo
         string  version  
         date  release_date  
         string  releases_doc_url  
         string  fixed_release_url  
+        string language
+        date created_at
+        date updated_at
         integer community_id FK
     }
     subscriptions {
         integer id PK
-        string  email 
+        string  user_email 
         string  tags
         integer community_id FK
         integer library_id FK
     }
+    libraries_request {
+        integer id PK
+        string user_email
+        string library_name
+        string library_home_page
+        date created_at
+        date updated_at
+        integer community_id FK
+    }
     communities ||--o{ news : publishers_news
     communities ||--o{ libraries : publishers_libraries
     communities ||--o{ subscriptions : publishers_subscriptions
+    communities || --o{ libraries_request : publishers_libraries_request
     subscriptions ||--o{ libraries : follows
 ```
 
@@ -93,13 +106,16 @@ Representa uma linguagem ou biblioteca monitorada no sistema.
 |---------------|---------|----------------------------------------|
 | id            | integer | Chave primária                         |
 | library_name  | string  | Nome da linguagem ou biblioteca        |
-| user_email         | string  | E-mail do autor                        |
+| news         | string  | Array de uma lista de objetos com a tag e a descrição dos update da biblioteca |
 | logo          | string  | Caminho ou URL do logo                 |
 | version          | string  | Versão do release mais recente                 |
 | release_date  | string  | Data da ultima release     |
 | releases_doc_url  | string  | URL da página de releases oficiais     |
 | fixed_release_doc  | string  | URL da página de releases de correção     |
+| language  | string  | Linguagem para qual a biblioteca foi desenvolvida     |
 | community_id       | integer | FK para `communities`                |
+| created_at       | datetime | Data de criação                                   |
+| updated_at       | datetime | Data da última atualização                        |
 
 
 
@@ -111,7 +127,7 @@ Armazena assinaturas de usuários interessados em receber atualizações por lin
 | Campo   | Tipo    | Descrição                                      |
 |---------|---------|------------------------------------------------|
 | id      | integer | Chave primária                                 |
-| email   | string  | E-mail do assinante                            |
+| user_email   | string  | E-mail do assinante                            |
 | tags    | string  | Tags de interesse (ex: "Python,IA")            |
 | community_id | integer | FK para `communities`                     |
 | library_id       | integer | FK para `libraries`                |
@@ -124,7 +140,9 @@ Armazena assinaturas de usuários interessados em receber atualizações por lin
 |----------------|----------------|--------|----------------------------|-------------------------------------------------------------------|
 | `communities`        | `news`         | 1:N    | `publishers_news`             | Uma comunidade pode publicar várias notícias                    |
 | `communities`        | `libraries`    | 1:N    | `publishers_libraries`        | Uma comunidade pode publicar várias bibliotecas                 |
-| `communities`        | `subscriptions`| 1:N    | `publishers_subscriptions`    | Uma comunidade pode publicar várias assinaturas                 |
+| `communities`        | `subscriptions`| 1:N    | `publishers_subscriptions`    | Uma comunidade pode publicar várias assinaturas    
+|
+| `communities`        | `libraries_request`| 1:N    | `publishers_libraries_request`    | Uma comunidade pode solicitar monitoramento de varias bibliotecas             |
 | `subscriptions`| `libraries`    | N:N    | `follows`                  | Um assinante pode seguir várias linguagens, e vice-versa          |
 
 ---
