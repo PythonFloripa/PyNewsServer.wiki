@@ -11,6 +11,8 @@ erDiagram
         string  username 
         string  email 
         string  password
+        datetime created_at
+        datetime updated_at
     }
     news {
         integer id PK
@@ -37,9 +39,9 @@ erDiagram
         string  releases_doc_url  
         string  fixed_release_url  
         string language
-        date created_at
-        date updated_at
         integer community_id FK
+        datetime created_at
+        datetime updated_at
     }
     subscriptions {
         integer id PK
@@ -47,15 +49,17 @@ erDiagram
         string  tags
         integer community_id FK
         integer library_id FK
+        datetime created_at
+        datetime updated_at
     }
     libraries_request {
         integer id PK
         string user_email
         string library_name
         string library_home_page
-        date created_at
-        date updated_at
         integer community_id FK
+        datetime created_at
+        datetime updated_at
     }
     communities ||--o{ news : publishers_news
     communities ||--o{ libraries : publishers_libraries
@@ -75,6 +79,8 @@ Representa as comunidades do sistema, responsáveis por publicar notícias, gere
 | username | string  | Nome da comunidade             |
 | email    | string  | E-mail da comunidade           |
 | password | string  | Senha criptografada (hash)     |
+| created_at       | datetime | Data de criação                                   |
+| updated_at       | datetime | Data da última atualização                        |
 
 ---
 
@@ -131,6 +137,8 @@ Armazena assinaturas de usuários interessados em receber atualizações por lin
 | tags    | string  | Tags de interesse (ex: "Python,IA")            |
 | community_id | integer | FK para `communities`                     |
 | library_id       | integer | FK para `libraries`                |
+| created_at       | datetime | Data de criação                                   |
+| updated_at       | datetime | Data da última atualização                        |
 
 ---
 
